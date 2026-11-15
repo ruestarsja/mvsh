@@ -1,0 +1,9 @@
+[1] https://stackoverflow.com/a/16430116
+[2] https://labex.io/tutorials/c-how-to-handle-stdin-buffering-in-c-464809
+[3] https://stackoverflow.com/a/26153328
+[4] https://www.geeksforgeeks.org/c/fgets-function-in-c/
+[5] https://askubuntu.com/a/859953
+[6] https://www.geeksforgeeks.org/c/basics-file-handling-c/
+[7] https://www.w3schools.com/c/c_typedef.php
+[8] https://www.geeksforgeeks.org/c/dynamic-memory-allocation-in-c-using-malloc-calloc-free-and-realloc/
+[9] https://www.geeksforgeeks.org/c/c-define-preprocessor/
