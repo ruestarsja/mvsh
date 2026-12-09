@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <stdbool.h>
 #include <string.h>
+#include <sys/wait.h> // [18]
 // #include <errno.h> // [16]
 
 #define MVSTDIO_BUFFER_SIZE 16
@@ -62,20 +63,20 @@ int main(void)
                 // [TODO] properly handle the error here using errno // [16]
                 fprintf(
                     stderr,
-                    "cd encountered an error. mvsh error handling is currently quite subpar. Sorry!"
+                    "cd encountered an error. mvsh error handling is currently quite subpar. Sorry!\n"
                 );
         }
-        else if (strcmp(argv[0], "pwd") == 0)
-        {
-            // [NOTE] this handling of pwd is temporary as a means to test the cd command
-            char *pwd = getcwd(NULL, 0); // [17]
-            fprintf(
-                stdout,
-                "%s\n",
-                pwd
-            );
-            free(pwd);
-        }
+        // else if (strcmp(argv[0], "pwd") == 0)
+        // {
+        //     // [NOTE] this handling of pwd is temporary as a means to test the cd command
+        //     char *pwd = getcwd(NULL, 0); // [17]
+        //     fprintf(
+        //         stdout,
+        //         "%s\n",
+        //         pwd
+        //     );
+        //     free(pwd);
+        // }
         else
             execute_program(argv);
 
@@ -228,21 +229,38 @@ void reset_str_alloc(int new_alloc_size, char** string_ref, int* string_size_ref
 
 void execute_program(char** argv)
 {
-    // fork
-    // exec
-    // return something?
-    fprintf(
-        stdout,
-        "Executing program with argv: ["
-    );
-    for (int i = 0 ; argv[i] != NULL ; ++i)
-        fprintf(
-            stdout,
-            "\"%s\", ",
-            argv[i]
-        );
-    fprintf(
-        stdout,
-        "NULL]\n"
-    );
+    // fprintf(
+    //     stdout,
+    //     "Executing program with argv: ["
+    // );
+    // for (int i = 0 ; argv[i] != NULL ; ++i)
+    //     fprintf(
+    //         stdout,
+    //         "\"%s\", ",
+    //         argv[i]
+    //     );
+    // fprintf(
+    //     stdout,
+    //     "NULL]\n"
+    // );
+
+    pid_t pid = fork();
+    if(pid != 0) // parent thread
+    {
+        int status;
+        waitpid(
+            pid,
+            &status,
+            0
+        ); // [18]
+    }
+    else // child thread
+    {
+        if (execvp(argv[0], argv) == -1) // [13]
+        {
+            printf("Error executing program `%s` (most likely the command `%s` doesn't exist)\n", argv[0], argv[0]);
+            exit(-1);
+        }
+    }
+
 }
