@@ -10,9 +10,6 @@
 #include "commands.h"
 
 
-void execute_program(char** argv);
-
-
 int main(void)
 {
     Buffer mvsh_standard_in = calloc(MVSTDIO_BUFFER_SIZE, sizeof(char));
