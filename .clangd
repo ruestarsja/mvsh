@@ -1,0 +1,5 @@
+# [22]
+
+CompileFlags:
+  Add: [-xc]
+  Compiler: gcc

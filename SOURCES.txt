@@ -16,3 +16,7 @@
 [16] https://www.man7.org/linux/man-pages/man3/errno.3.html
 [17] https://www.man7.org/linux/man-pages/man2/getcwd.2.html
 [18] https://linux.die.net/man/2/wait
+[19] https://gist.github.com/jakelevi1996/ce46a808fe3b5ef06ece63aea0bd2fed
+[20] https://makefiletutorial.com/
+[21] https://www.geeksforgeeks.org/c/header-files-in-c-cpp-and-its-uses
+[22] https://clangd.llvm.org/config
