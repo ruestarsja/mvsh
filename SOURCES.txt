@@ -20,3 +20,5 @@
 [20] https://makefiletutorial.com/
 [21] https://www.geeksforgeeks.org/c/header-files-in-c-cpp-and-its-uses
 [22] https://clangd.llvm.org/config
+[23] https://nus-cs1010.github.io/2223-s1/documentation.html
+[24] https://www.merriam-webster.com/dictionary/receive

@@ -1,3 +1,12 @@
+/**
+ * @file: commands.c
+ * @author: Rue Starsja
+ * 
+ * This file contains functions for interacting with shell commands, including
+ * parsing the text and executing the program.
+ */
+
+
 #include <pthread.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -9,9 +18,23 @@
 #include "buffer.h"
 
 
-// [WARNING] THE CALLER IS RESPONSIBLE FOR FREEING THE RETURNED ARRAY ONCE IT IS NO LONGER NEEDED
-
-char** recieve_command(Buffer in_buf, FILE *restrict in_stream)
+/**
+ * Read a shell command in from the provided stream to the provided `Buffer`,
+ * and parse it into an `argv` array.
+ * 
+ * [NOTE] THAT THE RETURN VALUE OF THIS FUNCTION IS AN ALLOCATED ARRAY OF
+ * OF ALLOCATED STRINGS. IT IS THE CALLER'S RESPONSIBILITY TO FREE THE
+ * ASSOCIATED MEMORY BY USING `free_argv()` IN THIS FILE OR A SIMILAR METHOD.
+ * 
+ * @param[in,out] in_buf The `Buffer` to be used for buffering the input. It
+ *     should be of size `MVSTDIO_BUFFER_SIZE` as defined in `buffer.h`.
+ * @param[in] in_stream A pointer to the stream to read from.
+ * 
+ * @return Returns an array of strings (char**) which represents the
+ *     `argv` for the command read. This array and its strings are dynamically
+ *     allocated and *MUST BE FREED USING `free_argv()`*.
+ */
+char** receive_command(Buffer in_buf, FILE *restrict in_stream) // [24]
 {
 
     char** argv = calloc(2, sizeof(char*));
@@ -64,6 +87,14 @@ char** recieve_command(Buffer in_buf, FILE *restrict in_stream)
 }
 
 
+/**
+ * Free the memory for an array returned by the `receive_command()` function.
+ * 
+ * @param[in,out] argv The array to be freed. It should be a null-terminated
+ *     array of `char*` strings. This function is only intended for use with
+ *     the return values from `receive_command()` and is not guaranteed to work
+ *     with any other values.
+ */
 void free_argv(char** argv)
 {
     for (int i = 0 ; argv[i] != NULL ; ++i)
@@ -74,23 +105,16 @@ void free_argv(char** argv)
 }
 
 
+/**
+ * Execute an external program, waiting for the program to finish before
+ * returning.
+ * 
+ * @param[in] argv The `argv` of the program to be executed, where `argv[0]` is
+ *     the name of the program, and from `argv[1]` on are the arguments to be
+ *     passed to that program.
+ */
 void execute_program(char** argv)
 {
-    // fprintf(
-    //     stdout,
-    //     "Executing program with argv: ["
-    // );
-    // for (int i = 0 ; argv[i] != NULL ; ++i)
-    //     fprintf(
-    //         stdout,
-    //         "\"%s\", ",
-    //         argv[i]
-    //     );
-    // fprintf(
-    //     stdout,
-    //     "NULL]\n"
-    // );
-
     pid_t pid = fork();
     if(pid != 0) // parent thread
     {
@@ -109,5 +133,4 @@ void execute_program(char** argv)
             exit(-1);
         }
     }
-
 }
