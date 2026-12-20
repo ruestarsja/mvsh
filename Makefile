@@ -1,7 +1,7 @@
 # [20] for everything here
 
 src_dir := src
-files := main buffer allocation commands
+files := main buffer allocation commands mvstdio
 srcs := $(foreach file,$(files),$(src)/$(file).c)
 objs := $(foreach file,$(files),$(file).o)
 

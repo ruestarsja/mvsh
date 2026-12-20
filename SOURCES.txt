@@ -22,3 +22,9 @@
 [22] https://clangd.llvm.org/config
 [23] https://nus-cs1010.github.io/2223-s1/documentation.html
 [24] https://www.merriam-webster.com/dictionary/receive
+[25] https://www.man7.org/linux/man-pages/man3/fopen.3.html
+[26] https://www.geeksforgeeks.org/c/null-pointer-in-c/
+[27] https://www.man7.org/linux/man-pages/man2/mkdir.2.html
+[28] https://stackoverflow.com/a/7430262
+[29] https://www.pathname.com/fhs/pub/fhs-2.3.html
+
