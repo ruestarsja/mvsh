@@ -13,6 +13,7 @@
  // comments throughout created by referencing [23]
  
 
+#include <pwd.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -33,10 +34,17 @@
 int main(void)
 {
     Buffer mvsh_standard_in = calloc(MVSTDIO_BUFFER_SIZE, sizeof(char));
+    __uid_t uid = getuid(); // [34,35,37]
+    char *username = getpwuid(uid)->pw_name; // [34,36]
     bool is_running = true;
     while (is_running)
     {
-        fprintf(stdout, "$ ");
+        fprintf(
+            stdout,
+            "\x1b[32m\x1b[1m%s%s \x1b[0m", // [40]
+            username,
+            (getuid() == 0) ? "#" : "$"
+        );
         char** argv = receive_command(mvsh_standard_in, stdin);
 
         if (strcmp(argv[0], "exit") == 0)
