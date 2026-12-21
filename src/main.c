@@ -41,7 +41,7 @@ int main(void)
     {
         fprintf(
             stdout,
-            "\x1b[32m\x1b[1m%s%s \x1b[0m", // [40]
+            "\x1b[32m\x1b[1m%s%s \x1b[0m", // [40,41]
             username,
             (getuid() == 0) ? "#" : "$"
         );
