@@ -50,7 +50,6 @@ int main(void)
         char** argv = receive_command(
             mvsh_standard_in,
             stdin,
-            true,
             &history
         );
 

@@ -82,7 +82,7 @@ void log_command(char* command, History* history)
 void print_history(FILE *restrict output_stream, History* history)
 {
     fflush(history->append);
-    fclose(history->append);
+    // fclose(history->append);
     rewind(history->read);
 
     int i = 1;
@@ -102,7 +102,7 @@ void print_history(FILE *restrict output_stream, History* history)
         fputc(ch, output_stream); // [43]
     }
 
-    freopen(history->filepath, "a", history->append);
+    // freopen(history->filepath, "a", history->append);
 }
 
 
@@ -114,7 +114,6 @@ void print_history(FILE *restrict output_stream, History* history)
  */
 void rerun_nth_command(int n, History *history, bool* is_running, int uid)
 {
-    // printf("[INFO] Rerunning %dth command\n", n);
     if (n < 1)
         fprintf(
             stderr,
@@ -123,44 +122,46 @@ void rerun_nth_command(int n, History *history, bool* is_running, int uid)
         );
 
     // [TODO] Improve this using one of the ideas from [45]
-    // fflush(history->append);
-    // fclose(history->append);
+    fflush(history->append);
     rewind(history->read);
     int fd = fileno(history->read);
 
     int i = 1;
+
+    bool fail = false;
     
-    int save_flags = fcntl(fd, F_GETFL, 0); // [48]
-    int temp_flags = save_flags | O_NONBLOCK; // [48]
-    fcntl(fd, F_SETFL, temp_flags); // [48]
-    
-    while (i < n)
+    while (i < n && !fail)
     {
         // printf("[INFO] i = %d\n", i);
         int ch = fgetc(history->read);
         if (ch == EOF)
         {
             fprintf(stderr, "[ERROR] There aren't that many history entries.\n");
-            return;
+            fail = true;
         }
         if (ch == '\n')
             i++;
     }
-
-    fcntl(fd, F_SETFL, save_flags); // [48]
-
     
     Buffer buf = calloc(MVSTDIO_BUFFER_SIZE, sizeof(char));
     char** argv = receive_command(
         buf,
         history->read,
-        false,
         history
     );
 
-    // freopen(history->filepath, "a", history->append);
+    if (
+        argv[0] != NULL &&
+        strcmp(argv[0], "history") == 0 &&
+        argv[1] != NULL &&
+        strcmp(argv[1], "rerun") == 0 &&
+        argv[2] != NULL
+    )
+        fprintf(stderr, "[ERROR] Possible recursive `history rerun` call detected.\n");
+    else
+        run_command(argv, is_running, history, uid);
 
-    run_command(argv, is_running, history, uid);
+    free_argv(argv);
 }
 
 

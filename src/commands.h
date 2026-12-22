@@ -14,7 +14,7 @@
 
 /// Read a shell command in from the provided stream to the provided `Buffer`,
 /// and parse it into an `argv` array. (SEE WARNINGS IN `commands.c` !)
-char** receive_command(Buffer in_buf, FILE *restrict in_stream, bool blocking, History* hist);
+char** receive_command(Buffer in_buf, FILE *restrict in_stream, History* hist);
 
 /// Free the memory for an array returned by the `receive_command()` function.
 void free_argv(char** argv);

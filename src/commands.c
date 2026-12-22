@@ -38,17 +38,10 @@
  *     `argv` for the command read. This array and its strings are dynamically
  *     allocated and *MUST BE FREED USING `free_argv()`*.
  */
-char** receive_command(Buffer in_buf, FILE *restrict in_stream, bool blocking, History* hist) // [24]
+char** receive_command(Buffer in_buf, FILE *restrict in_stream, History* hist) // [24]
 {
     int save_flags;
     int fd = fileno(in_stream);
-    if (!blocking)
-    {
-        // printf("[INFO] Performing nonblocking read on history file\n");
-        save_flags = fcntl(fd, F_GETFL, 0); // [48]
-        int temp_flags = save_flags | O_NONBLOCK; // [48]
-        fcntl(fd, F_SETFL, temp_flags); // [48]
-    }
 
     char** argv = calloc(2, sizeof(char*));
     int argv_alloc = 2;
@@ -108,12 +101,6 @@ char** receive_command(Buffer in_buf, FILE *restrict in_stream, bool blocking, H
     }
 
     log_command(full_text_command, hist);
-
-    if (!blocking)
-    {
-        // printf("[INFO] Completed nonblocking read.\n");
-        fcntl(fd, F_SETFL, save_flags); // [48]
-    }
 
     return argv;
 }
