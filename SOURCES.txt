@@ -29,7 +29,7 @@
 [29] https://www.pathname.com/fhs/pub/fhs-2.3.html
 [30] https://stackoverflow.com/a/42052385
 [31] https://www.man7.org/linux/man-pages/man2/open.2.html
-[32] https://stackoverflow.com/questions/8288906/
+[32] https://stackoverflow.com/q/8288906
 [33] https://stackoverflow.com/a/39877423
 [34] https://stackoverflow.com/a/1451852
 [35] https://linux.die.net/man/2/getuid
@@ -39,3 +39,10 @@
 [39] https://www.man7.org/linux/man-pages/man3/strcpy.3.html
 [40] https://stackoverflow.com/a/3219471
 [41] https://en.wikipedia.org/wiki/ANSI_escape_code#Colors
+[42] https://www.man7.org/linux/man-pages/man3/rewind.3p.html
+[43] https://www.geeksforgeeks.org/c/c-program-print-contents-file
+[44] https://www.geeksforgeeks/cpp/cpp-preprocessor-directives-set-2
+[45] https://stackoverflow.com/q/2558069
+[46] https://man7.org/linux/man-pages/man3/getline.3.html
+[47] https://www.geeksforgeeks.org/c/c-atoi-function
+[48] https://stackoverflow.com/a/149988
